@@ -29,8 +29,10 @@ Step-by-step guide to obtain your Threads API credentials and configure Spool fo
 2. Under **Threads App ID** and **Threads App Secret**, note these values — you will need them for your `.env.local`.
 3. Under **Redirect Callback URLs**, add:
    ```
-   http://localhost:3000/api/auth/callback
+   https://spool.localhost/api/auth/callback
    ```
+   This must exactly match `THREADS_REDIRECT_URI`. If you also run without
+   Caddy, add `https://localhost:3400/api/auth/callback` as a second URI.
 4. Click **Save**.
 
 ## 4. Add a Threads Tester
@@ -59,7 +61,7 @@ Then fill in the Threads credentials in `.env.local`:
 ```env
 THREADS_APP_ID=<your-threads-app-id>
 THREADS_APP_SECRET=<your-threads-app-secret>
-THREADS_REDIRECT_URI=http://localhost:3000/api/auth/callback
+THREADS_REDIRECT_URI=https://spool.localhost/api/auth/callback
 ```
 
 - **THREADS_APP_ID** — Found under **Threads** > **Settings** in the Meta app dashboard.
@@ -72,7 +74,9 @@ THREADS_REDIRECT_URI=http://localhost:3000/api/auth/callback
    ```bash
    npm run dev
    ```
-2. Open [http://localhost:3000](http://localhost:3000).
+2. Open [https://spool.localhost](https://spool.localhost) (the local Caddy
+   mapping to `127.0.0.1:3400`). Without Caddy, use
+   [http://localhost:3400](http://localhost:3400).
 3. Click **Connect to Threads**.
 4. You should be redirected to a Threads authorization screen — log in and click **Allow**.
 5. After authorizing, you should be redirected back to the app.

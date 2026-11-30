@@ -35,7 +35,44 @@ npm run db:types
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [https://spool.localhost](https://spool.localhost). The local Caddy setup
+maps that name to `127.0.0.1:3400`; without Caddy, open
+[http://localhost:3400](http://localhost:3400).
+
+### Local domain (Caddy)
+
+This machine runs Caddy as a login service, giving every project a stable
+`<project>.localhost` name and its own port. Spool is:
+
+```caddyfile
+https://spool.localhost {
+	tls /Users/calvinku/.config/caddy/certs/spool.localhost.pem /Users/calvinku/.config/caddy/certs/spool.localhost-key.pem
+	import dev 3400 Spool
+}
+
+# Agents (Node) do not trust the mkcert CA, so MCP uses plain HTTP on loopback.
+http://spool.localhost {
+	import dev 3400 Spool
+}
+```
+
+The config lives at [`/opt/homebrew/etc/Caddyfile`](/opt/homebrew/etc/Caddyfile)
+and the certificate is issued by the locally trusted mkcert CA (valid until
+2029). After editing the Caddyfile:
+
+```bash
+caddy validate --config /opt/homebrew/etc/Caddyfile
+caddy reload --config /opt/homebrew/etc/Caddyfile
+```
+
+Spool uses HTTPS rather than plain HTTP because the Threads OAuth redirect URI
+must be `https://`. If the certificate expires, regenerate it with:
+
+```bash
+mkdir -p ~/.config/caddy/certs
+mkcert -cert-file ~/.config/caddy/certs/spool.localhost.pem \
+  -key-file ~/.config/caddy/certs/spool.localhost-key.pem spool.localhost
+```
 
 ### HTTPS dev mode
 
@@ -49,10 +86,11 @@ npm run dev:https
 This runs `next dev --experimental-https`, which auto-generates a self-signed
 cert into `./certificates/` via `mkcert`. The first run prompts for sudo to
 install the local CA into your system keychain. The app then serves at
-`https://localhost:3000`.
+`https://localhost:3400`.
 
-If you use HTTPS locally, make sure OAuth redirect URIs and any
-`http://localhost:3000` env vars have matching `https://` variants.
+Use this only when running without Caddy. If you use HTTPS locally, make sure
+OAuth redirect URIs and any `http://localhost:3400` env vars have matching
+`https://` variants.
 
 ## Supabase Cron
 
@@ -71,7 +109,7 @@ secrets in Vault:
 
 ```sql
 select vault.create_secret(
-  'http://host.docker.internal:3000',
+  'http://host.docker.internal:3400',
   'cron_app_base_url',
   'Spool local app base URL'
 );
@@ -141,8 +179,8 @@ calling the existing `/api/cron/*` routes.
 
 | Command           | Description                          |
 | ----------------- | ------------------------------------ |
-| `npm run dev`     | Start dev server                     |
-| `npm run dev:https` | Start dev server over HTTPS (self-signed cert) |
+| `npm run dev`     | Start dev server on `:3400`          |
+| `npm run dev:https` | Start dev server over HTTPS on `:3400` (self-signed cert) |
 | `npm run build`   | Production build                     |
 | `npm run start`   | Start production server              |
 | `npm run lint`    | Run ESLint                           |
