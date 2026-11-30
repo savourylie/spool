@@ -175,6 +175,13 @@ limit 20;
 The HTTP execution details still live in your app logs because Supabase Cron is
 calling the existing `/api/cron/*` routes.
 
+## MCP for agents
+
+Spool exposes a read-only MCP server so an AI agent (MausBot, Claude, Cursor)
+can read your posts, metrics, growth, and brand voice with a per-user bearer
+token. Create a token in **Settings → MCP Access**, then point the client at
+`/api/mcp`. See [docs/mcp.md](docs/mcp.md) for setup and the tool reference.
+
 ## Scripts
 
 | Command           | Description                          |

@@ -395,6 +395,47 @@ export type Database = {
           },
         ]
       }
+      mcp_tokens: {
+        Row: {
+          created_at: string
+          id: string
+          last_used_at: string | null
+          name: string
+          revoked_at: string | null
+          token_hash: string
+          token_prefix: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          name: string
+          revoked_at?: string | null
+          token_hash: string
+          token_prefix: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          token_hash?: string
+          token_prefix?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mcp_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       post_metrics: {
         Row: {
           fetched_at: string | null
@@ -807,12 +848,64 @@ export type Database = {
           views: number
         }[]
       }
+      get_posts_for_agent: {
+        Args: {
+          p_date_from?: string
+          p_date_to?: string
+          p_limit?: number
+          p_media_types?: string[]
+          p_offset?: number
+          p_query?: string
+          p_sort_column?: string
+          p_sort_order?: string
+          p_user_id: string
+        }
+        Returns: {
+          engagement_rate: number
+          id: string
+          is_quote_post: boolean
+          likes: number
+          link_attachment_url: string
+          link_site_name: string
+          link_title: string
+          media_type: string
+          permalink: string
+          post_text: string
+          published_at: string
+          quotes: number
+          replies: number
+          reposts: number
+          shares: number
+          threads_media_id: string
+          topic_tag: string
+          total_count: number
+          views: number
+        }[]
+      }
       get_posts_overview: {
         Args: { p_user_id: string }
         Returns: {
           engagement_rate: number
           media_breakdown: Json
           top_post: Json
+          total_interactions: number
+          total_posts: number
+          total_views: number
+        }[]
+      }
+      get_posts_overview_window: {
+        Args: {
+          p_date_from?: string
+          p_date_to?: string
+          p_top_limit?: number
+          p_user_id: string
+        }
+        Returns: {
+          engagement_rate: number
+          first_published_at: string
+          last_published_at: string
+          media_breakdown: Json
+          top_posts: Json
           total_interactions: number
           total_posts: number
           total_views: number
