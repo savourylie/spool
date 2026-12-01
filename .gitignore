@@ -40,6 +40,8 @@ coverage/
 supabase/.temp/
 supabase/.branches/
 supabase/snippets/
+# intermediate output from `npm run db:types`
+.db-types.raw.ts
 
 # misc
 .DS_Store

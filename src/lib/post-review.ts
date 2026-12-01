@@ -16,7 +16,7 @@ interface SnapshotPredictionInput {
   userId: string;
   draftText: string;
   ranges: PredictionRange;
-  driverFactors: Json;
+  driverFactors: NonNullable<Json>;
 }
 
 interface MarkPredictionPublishedInput {

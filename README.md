@@ -195,7 +195,7 @@ token. Create a token in **Settings → MCP Access**, then point the client at
 | `npm run db:start`| Start local Supabase                 |
 | `npm run db:stop` | Stop local Supabase                  |
 | `npm run db:reset`| Reset database and run migrations    |
-| `npm run db:types`| Regenerate Supabase TypeScript types |
+| `npm run db:types`| Regenerate Supabase TypeScript types (needs the Supabase CLI; formatted with oxfmt) |
 
 ## Environment Variables
 

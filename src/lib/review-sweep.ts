@@ -83,7 +83,7 @@ export interface ReviewNarrativeInput {
   permalink: string | null;
   topicTag: string | null;
   ranges: PredictionRanges;
-  driverFactors: Json;
+  driverFactors: NonNullable<Json>;
   actual: WindowedMetrics;
   verdict: BandVerdict;
 }
@@ -171,13 +171,13 @@ export { firstSentence };
 function withDiscardReason(
   existing: Json,
   reason: DiscardReason,
-): Json {
+): NonNullable<Json> {
   const base =
     existing && typeof existing === "object" && !Array.isArray(existing)
       ? { ...(existing as Record<string, Json | undefined>) }
       : {};
   base.discard_reason = reason;
-  return base as Json;
+  return base as NonNullable<Json>;
 }
 
 function coerceRanges(value: Json): PredictionRanges | null {

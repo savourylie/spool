@@ -316,7 +316,7 @@ async function upsertProfile(
   const { error } = await supabase.from("brand_voice_profiles").upsert(
     {
       user_id: userId,
-      profile: profile as unknown as Json,
+      profile: profile as unknown as NonNullable<Json>,
       source_post_count: sourcePostCount,
       confidence_tier: tier,
       updated_at: updatedAt,

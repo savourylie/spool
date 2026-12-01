@@ -11,7 +11,7 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
+    "db:types": "supabase gen types typescript --local > .db-types.raw.ts && oxfmt --stdin-filepath=database.types.ts < .db-types.raw.ts > src/lib/supabase/database.types.ts && rm .db-types.raw.ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -49,6 +49,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "oxfmt": "^0.81.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.0"

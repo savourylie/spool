@@ -255,7 +255,8 @@ export async function runBackfill(userId: string, jobId: string) {
       level,
       stage,
       message,
-      details: sanitizeDebugValue(payload),
+      // The column is NOT NULL, and `payload` is always an object here.
+      details: sanitizeDebugValue(payload) as NonNullable<Json>,
     });
 
     if (error) {
